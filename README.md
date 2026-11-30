@@ -35,6 +35,11 @@ index.html          アプリ本体（画面）
 app.js              アプリ本体（ロジック）
 style.css           アプリ本体（スタイル）
 manual.html         利用者向けの使い方ガイド
+report/             医薬品管理状況報告書（月例報告）の確認画面と Excel 出力
+  calc.js             数の計算（期限内だけ数える等の決めごとはこのファイルの先頭に書いてある）
+  xlsx.js             Excel の組み立て（template.xlsx のセルと赤丸の位置だけ書き換える）
+  ui.js / report.css  画面
+  template.xlsx       様式の雛形（原本から名前・作成者・保存場所などを消したもの）
 vendor/             同梱ライブラリ（supabase-js）
 images/             スクリーンショット・QRコード
 backup/             自動バックアップ（GitHub Actions が生成。手動編集しないこと）
@@ -94,6 +99,7 @@ npm run check           # 在庫数の整合性チェック（読み取りのみ
 npm run check:fix       # 不整合を修復する（※在庫調整・使用期限修正は履歴に残らないため、調整した在庫は元に戻る）
 npm run backup          # バックアップを手動取得
 npm run reminder:dry    # メールを送らずに内容だけ確認
+npm run report:check -- 2026-11   # 医薬品管理状況報告書の数を backup/ から計算して表示（.env 不要）
 ```
 
 ---

@@ -9,7 +9,8 @@
     "backup": "node --env-file=.env scripts/backup.mjs",
     "keepalive": "node --env-file=.env scripts/keepalive.mjs",
     "reminder": "node --env-file=.env scripts/send-reminders.mjs",
-    "reminder:dry": "node --env-file=.env scripts/send-reminders.mjs --dry-run"
+    "reminder:dry": "node --env-file=.env scripts/send-reminders.mjs --dry-run",
+    "report:check": "node scripts/check-medicine-report.mjs"
   },
   "dependencies": {
     "nodemailer": "^10.0.0"

@@ -296,7 +296,8 @@ function cacheElements() {
         home: $('department-select'),
         dashboard: $('dashboard'),
         analytics: $('analytics'),
-        settings: $('settings')
+        settings: $('settings'),
+        medicineReport: $('medicine-report') // 医薬品管理状況報告書（report/ui.js）
     };
     el.deptSelect = $('department-select');
     el.deptGrid = $('department-grid');
@@ -816,6 +817,8 @@ function showDashboard() {
     $('item-search').value = '';
     $('search-suggestions').innerHTML = '';
     renderStockAlerts();
+    // 医薬品管理状況報告書のボタンを、対象の署所だけに出す（report/ui.js）
+    if (window.MedReportUI) window.MedReportUI.onDashboard(d);
 }
 
 // 在庫不足・期限切れのアラートを描画する。
