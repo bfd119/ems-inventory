@@ -9,12 +9,18 @@
 //   ・医薬品名をダブルクリックで、その行で数える用品を選ぶ（全署所共通の設定）
 //   ・適・否はクリックで赤丸が移る
 //   ・三次・庄原を選んでいるときは、管内の署所をまとめて出力できる
+//   ・出張所（作木・吉舎・三和・口和・甲奴・西城・高野）は、その月の入力が済んだら
+//     「入力を済ませました」にチェックする。三次・庄原の本署は管内の入力状況を見られる
 //
 // 台帳（stocks / transactions / items）には一切書き込まない。
 // 保存するのは system_settings だけ（既存の update_settings 関数を使う）:
 //   medicine_report_rows            … 表の行と用品の対応（全署所共通）
 //   medicine_report_dept_<署所id>    … 署所名・取扱責任者
 //   medicine_report_<署所id>_<年-月> … その月の赤丸・手直し・出力した数
+//   medicine_report_done_<署所id>_<年-月> … 出張所の「その月の入力を済ませました」
+//        値は { done, at }（済みか・時刻だけ。氏名は入れない）。
+//        上の報告書データに入れないのは、本署が同じ署所の表を開いて保存したときに
+//        出張所のチェックを上書きして消してしまわないため。
 //
 // app.js の後に読み込むこと（db, DEPARTMENTS, ITEMS, CATEGORIES, state, esc,
 // showScreen, showLoading, showDashboard, uniqueItems を使う）。
@@ -31,6 +37,7 @@
     const KEY_ROWS = 'medicine_report_rows';
     const keyDept = id => `medicine_report_dept_${id}`;
     const keyReport = (id, ym) => `medicine_report_${id}_${ym}`;
+    const keyDone = (id, ym) => `medicine_report_done_${id}_${ym}`;
     const TEMPLATE_URL = 'report/template.xlsx';
     const CHECK_TEXTS = [
         '取扱責任者は置かれているか。',
@@ -54,6 +61,8 @@
         rows: [],
         deptCfg: {},
         reports: {},
+        done: {}, // 出張所の「入力を済ませました」（キー → { done, at }）
+        doneBusy: false,
         stocks: [],
         txs: [],
         results: {},
@@ -74,6 +83,13 @@
     const todayJst = () => Calc.jstDate(new Date().toISOString());
     const fmtYmd = s => (s ? s.replace(/-/g, '/') : '期限なし');
     const fmtMd = s => { const [, m, d] = s.split('-').map(Number); return `${m}/${d}`; };
+    // 記録した時刻（ISO）を日本時間の「12/1 9:30」にする
+    const fmtAt = iso => {
+        const t = new Date(iso).getTime();
+        if (!Number.isFinite(t)) return '';
+        const d = new Date(t + 9 * 60 * 60 * 1000);
+        return `${d.getUTCMonth() + 1}/${d.getUTCDate()} ${d.getUTCHours()}:${pad2(d.getUTCMinutes())}`;
+    };
     const sumQty = list => list.reduce((a, x) => a + x.qty, 0);
     const icon = name => `<span class="material-symbols-outlined" aria-hidden="true">${name}</span>`;
 
@@ -111,6 +127,38 @@
         $$('mr-entry-sub').textContent = head && head.members.length > 1
             ? `月例報告を確認して Excel で出力（管内${head.members.length}署所をまとめて出力できます）`
             : '月例報告を確認して Excel で出力';
+        showEntryStatus(d.id);
+    }
+
+    // ボタンの下に、その月の入力状況を一言出す（出張所は自分の分、本署は管内の出張所の分）。
+    // 読み込めなくてもボタンの働きには関係しないので、失敗したら何も出さない。
+    let entrySeq = 0;
+    async function showEntryStatus(deptId) {
+        const box = $$('mr-entry-status');
+        if (!box) return;
+        const seq = ++entrySeq;
+        box.hidden = true;
+        const own = Calc.isBranch(deptId);
+        const ids = own ? [deptId] : Calc.branchesOf(deptId);
+        if (!ids.length) return;
+        const ym = defaultYm();
+        try {
+            const { data, error } = await db.from('system_settings').select('key,value').in('key', ids.map(id => keyDone(id, ym)));
+            if (error) throw error;
+            if (seq !== entrySeq) return; // 読んでいる間に別の署所のダッシュボードに替わった
+            const done = new Set(data.filter(s => s.value && s.value.done === true).map(s => s.key));
+            const rest = ids.filter(id => !done.has(keyDone(id, ym)));
+            const m = monthOf(ym);
+            box.className = 'mr-entry-status ' + (rest.length ? 'no' : 'ok');
+            box.textContent = own
+                ? (rest.length ? `${m}月分：まだ「入力を済ませました」になっていません` : `${m}月分：入力済みにしてあります`)
+                : (rest.length
+                    ? `${m}月分の入力 ${ids.length - rest.length}/${ids.length} 済み（未：${rest.map(id => deptOf(id).name).join('・')}）`
+                    : `${m}月分の入力：管内${ids.length}出張所すべて済み`);
+            box.hidden = false;
+        } catch (e) {
+            console.warn('入力状況を読み込めませんでした', e);
+        }
     }
 
     function defaultYm() {
@@ -151,7 +199,9 @@
             const ym = R.ym;
             const prev = Calc.prevYm(ym);
             const fromIso = new Date(Calc.monthBounds(ym).startMs).toISOString();
-            const keys = [KEY_ROWS, ...ids.map(keyDept), ...ids.map(id => keyReport(id, ym)), ...ids.map(id => keyReport(id, prev))];
+            const branchIds = ids.filter(id => Calc.isBranch(id));
+            const keys = [KEY_ROWS, ...ids.map(keyDept), ...ids.map(id => keyReport(id, ym)), ...ids.map(id => keyReport(id, prev)),
+                ...branchIds.map(id => keyDone(id, ym))];
             const [stocks, txs, settings] = await Promise.all([
                 fetchPaged(() => db.from('stocks').select('department_id,item_id,expiry_date,quantity').in('department_id', ids).order('id')),
                 fetchPaged(() => db.from('transactions').select('department_id,item_id,expiry_date,quantity,type,timestamp,remarks')
@@ -165,6 +215,8 @@
             R.rows = validRows(got.get(KEY_ROWS)) || Calc.DEFAULT_ROWS.map(r => ({ ...r, itemIds: r.itemIds.slice() }));
             R.deptCfg = {};
             R.reports = {};
+            R.done = {};
+            for (const id of branchIds) R.done[keyDone(id, ym)] = got.get(keyDone(id, ym)) || null;
             for (const id of ids) {
                 R.deptCfg[id] = { ...(got.get(keyDept(id)) || {}) };
                 R.reports[keyReport(id, ym)] = got.get(keyReport(id, ym)) || {};
@@ -271,6 +323,54 @@
         return out;
     }
 
+    // ---------- 出張所の「入力を済ませました」 ----------
+    const doneOf = id => {
+        const v = R.done[keyDone(id, R.ym)];
+        return { done: !!(v && v.done === true), at: (v && v.at) || null };
+    };
+
+    // チェックを付ける・外す。押したらすぐ保存する（書き換えは別キーなので、報告書の手直しとは競合しない）
+    async function setDone(id, on) {
+        if (!Calc.isBranch(id)) return;
+        if (R.doneBusy) { renderAll(); return; } // 保存中の押し直しは無視して、画面を実際の状態に戻す
+        const ym = R.ym;
+        const key = keyDone(id, ym);
+        const prev = R.done[key] || null;
+        const val = { done: !!on, at: new Date().toISOString() };
+        R.done[key] = val;
+        R.doneBusy = true;
+        renderAll();
+        setSaveState('saving');
+        try {
+            await saveSetting(key, val);
+            setSaveState('saved');
+        } catch (e) {
+            console.error(e);
+            if (R.ym === ym && R.done[key] === val) { R.done[key] = prev; renderAll(); }
+            setSaveState('error');
+        } finally {
+            R.doneBusy = false;
+        }
+    }
+
+    // 本署の画面で、出張所が後からチェックした分を読み直す（ほかの数は読み直さない）
+    async function refreshDone() {
+        const ym = R.ym;
+        const ids = R.members.filter(id => Calc.isBranch(id));
+        if (!ids.length) return;
+        try {
+            const { data, error } = await db.from('system_settings').select('key,value').in('key', ids.map(id => keyDone(id, ym)));
+            if (error) throw error;
+            if (R.ym !== ym) return; // 読んでいる間に月を変えた
+            const got = new Map(data.map(s => [s.key, s.value]));
+            for (const id of ids) R.done[keyDone(id, ym)] = got.get(keyDone(id, ym)) || null;
+            if (!R.editing) renderAll();
+        } catch (e) {
+            console.error(e);
+            alert('入力状況を読み込めませんでした。通信を確かめて、もう一度押してください。');
+        }
+    }
+
     // ---------- 保存（system_settings） ----------
     async function saveSetting(key, value) {
         const { error } = await db.rpc('update_settings', { p_key: key, p_value: value });
@@ -348,7 +448,37 @@
                 ${multi ? `<button type="button" class="mr-btn primary" id="mr-out-all">${icon('library_books')}${h(deptOf(R.own).name)}署管内 ${R.members.length}署所をまとめて出力</button>` : ''}
             </div>
             <span class="mr-save" id="mr-save"></span>
-        </div>${chips}`;
+        </div>${statusHtml()}${chips}${doneBoxHtml()}`;
+    }
+
+    // 本署（三次・庄原）に出す「管内の入力状況」
+    function statusHtml() {
+        if (R.members.length < 2) return '';
+        const ids = Calc.branchesOf(R.own).filter(id => R.members.includes(id));
+        if (!ids.length) return '';
+        const list = ids.map(id => ({ id, ...doneOf(id) }));
+        const finished = list.filter(x => x.done).length;
+        const ok = finished === ids.length;
+        return `<div class="mr-status ${ok ? 'ok' : ''}">
+            <div class="mr-status-top">${icon(ok ? 'task_alt' : 'pending_actions')}<strong>管内の入力状況（${monthOf(R.ym)}月分）</strong>
+                <span class="mr-status-sum">${ok ? `${ids.length}出張所すべて入力済みです` : `${ids.length}出張所のうち ${finished} が入力済み`}</span>
+                <button type="button" class="mr-btn small" id="mr-done-refresh">${icon('refresh')}最新にする</button></div>
+            <ul class="mr-status-list">${list.map(x => `<li class="${x.done ? 'ok' : 'no'}"><span>${h(deptOf(x.id).name)}</span><b>${x.done ? '済' : '未'}</b>${x.done && x.at ? `<small>${fmtAt(x.at)}</small>` : ''}</li>`).join('')}</ul>
+        </div>`;
+    }
+
+    // 出張所の「○月分の入力を済ませました」のチェック欄（表示している署所が出張所のときだけ）
+    function doneBoxHtml() {
+        const id = R.view;
+        if (!Calc.isBranch(id)) return '';
+        const d = doneOf(id);
+        const who = R.members.length > 1 ? `${deptOf(id).name}の` : '';
+        const headName = deptOf(Calc.groupOf(id).head).name;
+        return `<div class="mr-done-box ${d.done ? 'on' : ''}">
+            <label class="mr-done"><input type="checkbox" id="mr-done" ${d.done ? 'checked' : ''}><span>${who}${monthOf(R.ym)}月分の入力を済ませました</span></label>
+            <small>${d.done
+                ? `${d.at ? `${fmtAt(d.at)} に` : ''}入力済みにしました。${h(headName)}署で入力状況を見られます。`
+                : `入力が終わったらチェックしてください。${h(headName)}署で入力状況を見られます。`}</small></div>`;
     }
 
     function noticesHtml() {
@@ -772,8 +902,13 @@
             if (is.diff.length) notes.push('式が合わない行あり');
             if (getChecks(id).some(c => !c)) notes.push('「否」あり');
             if (!(R.deptCfg[id] && R.deptCfg[id].manager)) notes.push('取扱責任者が空欄');
-            return `<li><strong>${h(deptOf(id).name)}</strong>　${notes.length ? notes.map(n => `<span class="mr-pill">${n}</span>`).join('') : '<span class="mute">気になる点なし</span>'}</li>`;
+            const donePill = !Calc.isBranch(id) ? ''
+                : doneOf(id).done ? '<span class="mr-pill ok">入力済み</span>' : '<span class="mr-pill no">入力がまだ</span>';
+            return `<li><strong>${h(deptOf(id).name)}</strong>　${donePill}${notes.length ? notes.map(n => `<span class="mr-pill">${n}</span>`).join('') : '<span class="mute">気になる点なし</span>'}</li>`;
         }).join('');
+        const notDone = R.members.filter(id => Calc.isBranch(id) && !doneOf(id).done);
+        const notDoneHtml = notDone.length
+            ? `<p class="mr-hint strong">${icon('warning')}${notDone.map(id => h(deptOf(id).name)).join('・')}は、${monthOf(R.ym)}月分の入力が済んでいません。このまま出力すると、入力の途中の数が入ります。</p>` : '';
         const bg = document.createElement('div');
         bg.id = 'mr-dialog-bg';
         bg.className = 'mr-dialog-bg';
@@ -781,6 +916,7 @@
             <h3 id="mr-group-title">${h(deptOf(R.own).name)}署管内 ${R.members.length}署所をまとめて出力</h3>
             <p>1つの Excel ファイルに、署所ごとのシートで出力します（${monthOf(R.ym)}月分）。</p>
             <ul class="mr-group-list">${list}</ul>
+            ${notDoneHtml}
             <p class="mr-hint">気になる点は「表示する署所」で切り替えて確かめられます。</p>
             <div class="mr-map-actions"><span class="mr-grow"></span>
                 <button type="button" class="mr-btn" data-g="cancel">やめる</button>
@@ -825,6 +961,7 @@
                 case 'mr-print': hideTip(); window.print(); return;
                 case 'mr-out-one': output([R.view]); return;
                 case 'mr-out-all': confirmGroup(); return;
+                case 'mr-done-refresh': refreshDone(); return;
                 case 'mr-add-row': openMap(-1); return;
                 case 'mr-prev-fix': {
                     const is = issues(R.view);
@@ -855,6 +992,7 @@
             R.ym = e.target.value;
             reload();
         }
+        if (e.target.id === 'mr-done') setDone(R.view, e.target.checked);
     }
 
     function onInput(e) {

@@ -38,7 +38,7 @@ manual.html         利用者向けの使い方ガイド
 report/             医薬品管理状況報告書（月例報告）の確認画面と Excel 出力
   calc.js             数の計算（期限内だけ数える等の決めごとはこのファイルの先頭に書いてある）
   xlsx.js             Excel の組み立て（template.xlsx のセルと赤丸の位置だけ書き換える）
-  ui.js / report.css  画面
+  ui.js / report.css  画面（出張所の「入力を済ませました」と、本署の入力状況もここ。保存は system_settings の medicine_report_done_*）
   template.xlsx       様式の雛形（原本から名前・作成者・保存場所などを消したもの）
 vendor/             同梱ライブラリ（supabase-js）
 images/             スクリーンショット・QRコード

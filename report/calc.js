@@ -209,9 +209,20 @@
     function groupOf(deptId) { return REPORT_GROUPS.find(g => g.members.includes(deptId)) || null; }
     function groupHeadedBy(deptId) { return REPORT_GROUPS.find(g => g.head === deptId) || null; }
 
+    // 出張所か（三次・庄原の本署、単独の東城は false）。「入力しました」のチェックを付ける対象
+    function isBranch(deptId) {
+        const g = groupOf(deptId);
+        return !!g && g.head !== deptId;
+    }
+    // 本署の管内の出張所（本署自身は含まない）。三次→作木・吉舎・三和・口和・甲奴、庄原→西城・高野
+    function branchesOf(headId) {
+        const g = groupHeadedBy(headId);
+        return g ? g.members.filter(id => id !== headId) : [];
+    }
+
     return {
         DEFAULT_ROWS, REPORT_GROUPS, CHECK_COUNT,
         monthBounds, prevYm, jstDate, inDate, computeRow, describeTx,
-        defaultStationName, groupOf, groupHeadedBy
+        defaultStationName, groupOf, groupHeadedBy, isBranch, branchesOf
     };
 });

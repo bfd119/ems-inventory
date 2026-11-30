@@ -37,6 +37,11 @@
 .mr-entry-title { font-size: 0.88rem; font-weight: 600; color: var(--color-text-primary); }
 .mr-entry-sub { font-size: 0.7rem; color: var(--color-text-secondary); }
 .mr-entry-go { flex: none; font-size: 1.1rem; color: var(--color-text-muted); }
+/* ボタンの下に出す、その月の入力状況（report/ui.js の showEntryStatus） */
+.mr-entry-status { font-size: 0.72rem; font-weight: 600; margin-top: 2px; text-wrap: balance; }
+.mr-entry-status.no { color: #b45309; }
+.mr-entry-status.ok { color: var(--color-success); }
+.mr-entry-status[hidden] { display: none; }
 
 /* 画面 */
 #medicine-report .mr-header-title { font-size: 1rem; font-weight: 600; text-align: center; }
@@ -88,6 +93,54 @@
 .mr-chip .material-symbols-outlined { font-size: 1rem; color: #b45309; }
 .mr-chip.cur { background: var(--color-text-primary); border-color: var(--color-text-primary); color: #fff; }
 .mr-chip.cur .material-symbols-outlined { color: #fcd34d; }
+
+/* 出張所の「入力を済ませました」チェック欄 */
+.mr-done-box {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px 14px;
+    margin-bottom: var(--spacing-sm);
+    padding: 10px 14px;
+    border: 1px solid #cfcac2;
+    border-radius: 8px;
+    background: #fff;
+}
+.mr-done-box.on { background: #eaf5ee; border-color: #9bcbab; }
+.mr-done { display: inline-flex; align-items: center; gap: 10px; font-size: 0.95rem; font-weight: 600; cursor: pointer; }
+.mr-done input { flex: none; width: 22px; height: 22px; accent-color: var(--color-success); cursor: pointer; }
+.mr-done-box small { font-size: 0.8rem; color: var(--color-text-secondary); }
+
+/* 本署（三次・庄原）の「管内の入力状況」 */
+.mr-status {
+    margin-bottom: var(--spacing-sm);
+    padding: 10px 14px;
+    border: 1px solid #e3c88f;
+    border-radius: 8px;
+    background: #fdf3df;
+    color: #7a4a06;
+}
+.mr-status.ok { border-color: #9bcbab; background: #eaf5ee; color: #1f6b3a; }
+.mr-status-top { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; }
+.mr-status-top > .material-symbols-outlined { font-size: 1.3rem; }
+.mr-status-sum { font-size: 0.88rem; }
+.mr-status-top .mr-btn { margin: 0 0 0 auto; }
+.mr-status-list { list-style: none; margin: 8px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
+.mr-status-list li {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 5px;
+    padding: 3px 10px;
+    border: 1px solid #d9d4c9;
+    border-radius: 999px;
+    background: #fff;
+    font-size: 0.85rem;
+    color: var(--color-text-primary);
+}
+.mr-status-list li b { font-size: 0.8rem; }
+.mr-status-list li.ok b { color: var(--color-success); }
+.mr-status-list li.no b { color: #b45309; }
+.mr-status-list small { font-size: 0.72rem; color: var(--color-text-muted); }
 
 .mr-notice {
     display: flex;
@@ -289,6 +342,8 @@
 .mr-group-list { list-style: none; margin: 8px 0; padding: 0; }
 .mr-group-list li { padding: 6px 0; border-bottom: 1px solid #f0ede8; }
 .mr-pill { display: inline-block; margin: 2px 4px 2px 0; padding: 0 8px; border-radius: 999px; background: #fdf3df; color: #7a4a06; font-size: 0.78rem; }
+.mr-pill.ok { background: #e3f3e8; color: #1f6b3a; }
+.mr-pill.no { background: #fcebeb; color: #8f2424; font-weight: 600; }
 .mr-dialog .mute { color: var(--color-text-muted); }
 
 /* 印刷: 報告書の紙だけを A4 に出す */
