@@ -72,7 +72,10 @@
             </div>
             <div class="search-suggestions" id="search-suggestions"></div>
         </div>
-        <!-- 医薬品管理状況報告書（月例報告）の入口。対象の署所だけ表示する（report/ui.js） -->
+        <div class="category-grid" id="category-grid"></div>
+        <!-- 医薬品管理状況報告書（月例報告）の入口。対象の署所だけ表示する（report/ui.js）。
+             在庫入力の邪魔にならないよう、分類パネルと「期限・在庫不足」の欄の下に置く。
+             期限・在庫不足の欄は app.js が category-grid の直後に差し込むので、その下に並ぶ -->
         <button type="button" class="mr-entry" id="open-medicine-report" hidden>
             <span class="material-symbols-outlined mr-entry-icon" aria-hidden="true">assignment</span>
             <span class="mr-entry-text">
@@ -81,7 +84,6 @@
             </span>
             <span class="material-symbols-outlined mr-entry-go" aria-hidden="true">chevron_right</span>
         </button>
-        <div class="category-grid" id="category-grid"></div>
         <div class="dashboard-footer">
             <a href="manual.html" class="guide-link">📖 使い方ガイド</a>
         </div>

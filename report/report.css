@@ -3,37 +3,40 @@
    ===================================================== */
 
 /* ダッシュボードの入口ボタン */
+/* 在庫入力の邪魔にならないよう、小さく控えめにする。
+   位置は index.html で「分類パネル・期限不足の欄」の下 */
 .mr-entry {
     display: flex;
     align-items: center;
-    gap: var(--spacing-md);
+    gap: var(--spacing-sm);
     width: 100%;
-    margin-bottom: var(--spacing-md);
-    padding: var(--spacing-md);
+    max-width: 420px;
+    margin: var(--spacing-lg) auto 0;
+    padding: 8px 12px;
     background: var(--color-bg-card);
-    border: 2px solid var(--color-accent-primary);
-    border-radius: var(--border-radius-md);
+    border: 1px solid var(--color-border);
+    border-radius: var(--border-radius-sm);
     box-shadow: var(--shadow-sm);
     text-align: left;
 }
 .mr-entry[hidden] { display: none; }
-.mr-entry:hover { background: #fff8ed; }
+.mr-entry:hover { border-color: var(--color-accent-primary); background: #fff8ed; }
 .mr-entry-icon {
     flex: none;
-    width: 44px;
-    height: 44px;
+    width: 30px;
+    height: 30px;
     display: flex;
     align-items: center;
     justify-content: center;
     border-radius: 50%;
     background: #fdecd3;
     color: var(--color-accent-primary);
-    font-size: 1.6rem;
+    font-size: 1.1rem;
 }
-.mr-entry-text { flex: 1; display: flex; flex-direction: column; gap: 2px; min-width: 0; }
-.mr-entry-title { font-size: 1.05rem; font-weight: 700; color: var(--color-text-primary); }
-.mr-entry-sub { font-size: 0.8rem; color: var(--color-text-secondary); }
-.mr-entry-go { flex: none; color: var(--color-accent-primary); }
+.mr-entry-text { flex: 1; display: flex; flex-direction: column; min-width: 0; line-height: 1.35; }
+.mr-entry-title { font-size: 0.88rem; font-weight: 600; color: var(--color-text-primary); }
+.mr-entry-sub { font-size: 0.7rem; color: var(--color-text-secondary); }
+.mr-entry-go { flex: none; font-size: 1.1rem; color: var(--color-text-muted); }
 
 /* 画面 */
 #medicine-report .mr-header-title { font-size: 1rem; font-weight: 600; text-align: center; }
