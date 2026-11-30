@@ -73,6 +73,16 @@ merge_duplicates.mjs       重複用品の統合（過去の移行用）
 
 ---
 
+## バックアップの内容と復元
+
+`backup/` の JSON は、各テーブルの全行をそのまま書き出したもの。public リポジトリに載るため、
+**職員の氏名はバックアップに含めない**（取り除く項目は `scripts/backup-redact.mjs` の `REDACT_RULES`）。
+
+- 医薬品管理状況報告書の**取扱責任者の氏名**（`system_settings` の `medicine_report_dept_<署所id>` の `manager`）はバックアップに含まれないので、データを復元したあとは画面で入れ直す。署所名などほかの項目は復元できる。
+- 氏名を保存する場所を新しく作ったら、`REDACT_RULES` に足す。足し忘れると翌朝のバックアップで公開される。
+
+---
+
 ## 必要な GitHub Secrets
 
 リポジトリの Settings → Secrets and variables → Actions に登録する。
@@ -100,6 +110,7 @@ npm run check:fix       # 不整合を修復する（※在庫調整・使用期
 npm run backup          # バックアップを手動取得
 npm run reminder:dry    # メールを送らずに内容だけ確認
 npm run report:check -- 2026-11   # 医薬品管理状況報告書の数を backup/ から計算して表示（.env 不要）
+node scripts/test-backup-redact.mjs   # バックアップから氏名が消えることの確認（.env 不要・本番には触れない）
 ```
 
 ---
