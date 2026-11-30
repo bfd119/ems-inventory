@@ -10,6 +10,7 @@
 
 import { writeFile, mkdir } from 'node:fs/promises';
 import { fetchAll } from './supabase.mjs';
+import { redactSettingRows } from './backup-redact.mjs';
 
 const TABLES = [
     { name: 'categories', order: 'id' },
@@ -28,7 +29,11 @@ async function main() {
 
     for (const { name, order } of TABLES) {
         try {
-            const rows = await fetchAll(name, '*', order);
+            const fetched = await fetchAll(name, '*', order);
+            // backup/ は public リポジトリに載るので、職員の氏名などは書き出す前に取り除く
+            // （取り除く項目は scripts/backup-redact.mjs の REDACT_RULES）。
+            // ここで例外になると、このテーブルのファイルは書き換えない（氏名入りのまま出ることはない）。
+            const rows = name === 'system_settings' ? redactSettingRows(fetched) : fetched;
             // キー順を安定させると git の差分が最小になる
             const stable = rows.map((r) =>
                 Object.fromEntries(Object.keys(r).sort().map((k) => [k, r[k]]))
