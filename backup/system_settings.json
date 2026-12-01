@@ -1,5 +1,645 @@
 [
   {
+    "key": "medicine_report_2_2026-11",
+    "updated_at": "2026-11-30T11:47:07.534408+00:00",
+    "value": {
+      "checks": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "output": {
+        "at": "2026-11-30T11:47:07.140Z",
+        "values": {
+          "ringer": [
+            56,
+            0,
+            9,
+            0,
+            47
+          ],
+          "alcohol": [
+            42,
+            0,
+            10,
+            0,
+            32
+          ],
+          "glucose": [
+            29,
+            0,
+            0,
+            0,
+            29
+          ],
+          "purelox": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "adrenaline": [
+            34,
+            0,
+            4,
+            0,
+            30
+          ]
+        }
+      },
+      "overrides": {
+        "alcohol": {
+          "0": {
+            "v": 38,
+            "calc": 42
+          },
+          "2": {
+            "v": 4,
+            "calc": 10
+          },
+          "4": {
+            "v": 34,
+            "calc": 32
+          }
+        },
+        "purelox": {
+          "0": {
+            "v": 17,
+            "calc": 0
+          },
+          "2": {
+            "v": 2,
+            "calc": 0
+          },
+          "4": {
+            "v": 15,
+            "calc": 0
+          }
+        }
+      },
+      "updated_at": "2026-12-01T04:06:19.843Z"
+    }
+  },
+  {
+    "key": "medicine_report_3_2026-11",
+    "updated_at": "2026-11-30T11:47:07.441817+00:00",
+    "value": {
+      "output": {
+        "at": "2026-11-30T11:47:07.140Z",
+        "values": {
+          "ringer": [
+            4,
+            0,
+            0,
+            0,
+            4
+          ],
+          "alcohol": [
+            1,
+            0,
+            0,
+            0,
+            1
+          ],
+          "glucose": [
+            6,
+            0,
+            0,
+            0,
+            6
+          ],
+          "purelox": [
+            1,
+            0,
+            0,
+            0,
+            1
+          ],
+          "adrenaline": [
+            8,
+            0,
+            0,
+            0,
+            8
+          ]
+        }
+      },
+      "updated_at": "2026-11-30T11:47:07.142Z"
+    }
+  },
+  {
+    "key": "medicine_report_4_2026-03",
+    "updated_at": "2026-11-30T06:54:44.649532+00:00",
+    "value": {
+      "overrides": {
+        "adrenaline": {
+          "0": {
+            "v": 0,
+            "calc": -1
+          },
+          "4": {
+            "v": 8,
+            "calc": 7
+          }
+        }
+      },
+      "updated_at": "2026-11-30T06:55:11.667Z"
+    }
+  },
+  {
+    "key": "medicine_report_4_2026-04",
+    "updated_at": "2026-11-30T06:55:33.903735+00:00",
+    "value": {
+      "overrides": {
+        "adrenaline": {
+          "0": {
+            "v": 8,
+            "calc": 7
+          },
+          "4": {
+            "v": 8,
+            "calc": 7
+          }
+        }
+      },
+      "updated_at": "2026-11-30T06:55:38.449Z"
+    }
+  },
+  {
+    "key": "medicine_report_4_2026-05",
+    "updated_at": "2026-11-30T06:55:48.38387+00:00",
+    "value": {
+      "overrides": {
+        "adrenaline": {
+          "0": {
+            "v": 8,
+            "calc": 7
+          },
+          "4": {
+            "v": 8,
+            "calc": 7
+          }
+        }
+      },
+      "updated_at": "2026-11-30T06:55:52.147Z"
+    }
+  },
+  {
+    "key": "medicine_report_4_2026-06",
+    "updated_at": "2026-11-30T06:55:59.806708+00:00",
+    "value": {
+      "overrides": {
+        "adrenaline": {
+          "0": {
+            "v": 8,
+            "calc": 7
+          },
+          "4": {
+            "v": 8,
+            "calc": 7
+          }
+        }
+      },
+      "updated_at": "2026-11-30T06:56:03.582Z"
+    }
+  },
+  {
+    "key": "medicine_report_4_2026-07",
+    "updated_at": "2026-11-30T06:56:12.041574+00:00",
+    "value": {
+      "overrides": {
+        "adrenaline": {
+          "0": {
+            "v": 8,
+            "calc": 7
+          },
+          "4": {
+            "v": 8,
+            "calc": 7
+          }
+        }
+      },
+      "updated_at": "2026-11-30T06:56:16.101Z"
+    }
+  },
+  {
+    "key": "medicine_report_4_2026-08",
+    "updated_at": "2026-11-30T06:56:36.563324+00:00",
+    "value": {
+      "overrides": {
+        "adrenaline": {
+          "0": {
+            "v": 8,
+            "calc": 7
+          },
+          "4": {
+            "v": 8,
+            "calc": 7
+          }
+        }
+      },
+      "updated_at": "2026-11-30T06:56:40.276Z"
+    }
+  },
+  {
+    "key": "medicine_report_4_2026-09",
+    "updated_at": "2026-11-30T06:56:49.059327+00:00",
+    "value": {
+      "overrides": {
+        "adrenaline": {
+          "0": {
+            "v": 8,
+            "calc": 7
+          },
+          "4": {
+            "v": 8,
+            "calc": 7
+          }
+        }
+      },
+      "updated_at": "2026-11-30T06:56:52.857Z"
+    }
+  },
+  {
+    "key": "medicine_report_4_2026-10",
+    "updated_at": "2026-11-30T06:57:01.886329+00:00",
+    "value": {
+      "overrides": {
+        "adrenaline": {
+          "0": {
+            "v": 8,
+            "calc": 7
+          },
+          "1": {
+            "v": 2,
+            "calc": 3
+          }
+        }
+      },
+      "updated_at": "2026-11-30T06:57:12.004Z"
+    }
+  },
+  {
+    "key": "medicine_report_4_2026-11",
+    "updated_at": "2026-11-30T04:36:24.544487+00:00",
+    "value": {
+      "checks": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "output": {
+        "at": "2026-11-30T11:47:07.140Z",
+        "values": {
+          "ringer": [
+            5,
+            1,
+            1,
+            0,
+            5
+          ],
+          "alcohol": [
+            1,
+            0,
+            0,
+            0,
+            1
+          ],
+          "glucose": [
+            4,
+            0,
+            0,
+            0,
+            4
+          ],
+          "purelox": [
+            1,
+            0,
+            0,
+            0,
+            1
+          ],
+          "adrenaline": [
+            8,
+            0,
+            0,
+            0,
+            8
+          ]
+        }
+      },
+      "updated_at": "2026-11-30T11:47:07.142Z"
+    }
+  },
+  {
+    "key": "medicine_report_5_2026-11",
+    "updated_at": "2026-11-30T03:14:12.346486+00:00",
+    "value": {
+      "checks": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "output": {
+        "at": "2026-11-30T11:47:07.140Z",
+        "values": {
+          "ringer": [
+            4,
+            2,
+            2,
+            0,
+            4
+          ],
+          "alcohol": [
+            0,
+            2,
+            0,
+            0,
+            2
+          ],
+          "glucose": [
+            4,
+            0,
+            0,
+            0,
+            4
+          ],
+          "purelox": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "adrenaline": [
+            8,
+            0,
+            0,
+            0,
+            8
+          ]
+        }
+      },
+      "updated_at": "2026-11-30T11:47:07.143Z"
+    }
+  },
+  {
+    "key": "medicine_report_6_2026-11",
+    "updated_at": "2026-11-30T04:17:32.437884+00:00",
+    "value": {
+      "output": {
+        "at": "2026-12-01T00:03:19.456Z",
+        "values": {
+          "ringer": [
+            6,
+            0,
+            0,
+            0,
+            6
+          ],
+          "alcohol": [
+            3,
+            0,
+            0,
+            0,
+            3
+          ],
+          "glucose": [
+            4,
+            0,
+            0,
+            0,
+            4
+          ],
+          "purelox": [
+            1,
+            0,
+            0,
+            0,
+            1
+          ],
+          "adrenaline": [
+            8,
+            0,
+            0,
+            0,
+            8
+          ]
+        }
+      },
+      "updated_at": "2026-12-01T00:03:19.457Z"
+    }
+  },
+  {
+    "key": "medicine_report_7_2026-11",
+    "updated_at": "2026-11-30T11:47:07.457913+00:00",
+    "value": {
+      "output": {
+        "at": "2026-11-30T23:27:49.385Z",
+        "values": {
+          "ringer": [
+            5,
+            0,
+            0,
+            0,
+            5
+          ],
+          "alcohol": [
+            4,
+            0,
+            0,
+            0,
+            4
+          ],
+          "glucose": [
+            4,
+            0,
+            0,
+            0,
+            4
+          ],
+          "purelox": [
+            3,
+            0,
+            0,
+            0,
+            3
+          ],
+          "adrenaline": [
+            8,
+            0,
+            0,
+            0,
+            8
+          ]
+        }
+      },
+      "updated_at": "2026-11-30T23:27:49.385Z"
+    }
+  },
+  {
+    "key": "medicine_report_8_2026-11",
+    "updated_at": "2026-11-30T05:28:37.611224+00:00",
+    "value": {
+      "output": {
+        "at": "2026-11-30T05:43:38.097Z",
+        "values": {
+          "ringer": [
+            31,
+            1,
+            9,
+            0,
+            23
+          ],
+          "alcohol": [
+            18,
+            0,
+            1,
+            0,
+            17
+          ],
+          "glucose": [
+            22,
+            0,
+            4,
+            0,
+            18
+          ],
+          "purelox": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "adrenaline": [
+            28,
+            0,
+            12,
+            0,
+            16
+          ]
+        }
+      },
+      "updated_at": "2026-11-30T05:43:38.097Z"
+    }
+  },
+  {
+    "key": "medicine_report_9_2026-11",
+    "updated_at": "2026-12-01T00:15:12.633023+00:00",
+    "value": {
+      "overrides": {
+        "glucose": {
+          "3": {
+            "v": 4,
+            "calc": 0
+          },
+          "4": {
+            "v": 6,
+            "calc": 10
+          }
+        },
+        "adrenaline": {
+          "3": {
+            "v": 4,
+            "calc": 0
+          },
+          "4": {
+            "v": 8,
+            "calc": 12
+          }
+        }
+      },
+      "updated_at": "2026-12-01T00:15:39.149Z"
+    }
+  },
+  {
+    "key": "medicine_report_dept_2",
+    "updated_at": "2026-12-01T00:55:40.833935+00:00",
+    "value": {
+      "updated_at": "2026-12-01T00:55:40.754Z"
+    }
+  },
+  {
+    "key": "medicine_report_dept_4",
+    "updated_at": "2026-11-30T06:52:14.938903+00:00",
+    "value": {
+      "updated_at": "2026-11-30T06:52:20.185Z"
+    }
+  },
+  {
+    "key": "medicine_report_dept_5",
+    "updated_at": "2026-11-30T03:13:59.658467+00:00",
+    "value": {
+      "updated_at": "2026-11-30T03:14:02.812Z"
+    }
+  },
+  {
+    "key": "medicine_report_dept_6",
+    "updated_at": "2026-11-30T04:15:25.510614+00:00",
+    "value": {
+      "updated_at": "2026-11-30T04:15:46.242Z"
+    }
+  },
+  {
+    "key": "medicine_report_dept_9",
+    "updated_at": "2026-12-01T00:11:54.434937+00:00",
+    "value": {
+      "updated_at": "2026-12-01T00:11:58.708Z"
+    }
+  },
+  {
+    "key": "medicine_report_done_5_2026-11",
+    "updated_at": "2026-11-30T08:46:47.839157+00:00",
+    "value": {
+      "at": "2026-11-30T08:46:47.740Z",
+      "done": true
+    }
+  },
+  {
+    "key": "medicine_report_done_6_2026-11",
+    "updated_at": "2026-12-01T00:05:04.808083+00:00",
+    "value": {
+      "at": "2026-12-01T00:05:04.402Z",
+      "done": true
+    }
+  },
+  {
+    "key": "medicine_report_done_7_2026-11",
+    "updated_at": "2026-11-30T23:27:32.129084+00:00",
+    "value": {
+      "at": "2026-11-30T23:27:32.051Z",
+      "done": true
+    }
+  },
+  {
+    "key": "medicine_report_done_9_2026-11",
+    "updated_at": "2026-12-01T00:11:48.266705+00:00",
+    "value": {
+      "at": "2026-12-01T00:16:13.962Z",
+      "done": true
+    }
+  },
+  {
     "key": "reminder_config",
     "updated_at": "2026-02-14T02:25:24.951536+00:00",
     "value": {
