@@ -76019,5 +76019,115 @@
     "timestamp": "2026-12-05T02:49:25.497+00:00",
     "transfer_pair_id": "c06a7ca4-820c-4136-9bff-a29859b5d547",
     "type": "IN_GET"
+  },
+  {
+    "department_id": 3,
+    "expiry_date": null,
+    "id": 7445,
+    "item_id": 361,
+    "quantity": 1,
+    "remarks": "使った（廃棄した）",
+    "timestamp": "2026-12-05T03:16:21.001+00:00",
+    "transfer_pair_id": null,
+    "type": "OUT_USE"
+  },
+  {
+    "department_id": 3,
+    "expiry_date": null,
+    "id": 7446,
+    "item_id": 363,
+    "quantity": 1,
+    "remarks": "使った（廃棄した）",
+    "timestamp": "2026-12-05T03:16:32.711+00:00",
+    "transfer_pair_id": null,
+    "type": "OUT_USE"
+  },
+  {
+    "department_id": 9,
+    "expiry_date": null,
+    "id": 7447,
+    "item_id": 329,
+    "quantity": 1,
+    "remarks": "使った（廃棄した）",
+    "timestamp": "2026-12-05T08:43:12.433+00:00",
+    "transfer_pair_id": null,
+    "type": "OUT_USE"
+  },
+  {
+    "department_id": 2,
+    "expiry_date": null,
+    "id": 7448,
+    "item_id": 328,
+    "quantity": 1,
+    "remarks": "使った（廃棄した）",
+    "timestamp": "2026-12-05T22:03:25.29+00:00",
+    "transfer_pair_id": null,
+    "type": "OUT_USE"
+  },
+  {
+    "department_id": 2,
+    "expiry_date": null,
+    "id": 7449,
+    "item_id": 329,
+    "quantity": 1,
+    "remarks": "使った（廃棄した）",
+    "timestamp": "2026-12-05T22:03:27.738+00:00",
+    "transfer_pair_id": null,
+    "type": "OUT_USE"
+  },
+  {
+    "department_id": 2,
+    "expiry_date": null,
+    "id": 7450,
+    "item_id": 330,
+    "quantity": 1,
+    "remarks": "使った（廃棄した）",
+    "timestamp": "2026-12-05T22:03:29.772+00:00",
+    "transfer_pair_id": null,
+    "type": "OUT_USE"
+  },
+  {
+    "department_id": 2,
+    "expiry_date": null,
+    "id": 7451,
+    "item_id": 270,
+    "quantity": 10,
+    "remarks": "東城にあげた",
+    "timestamp": "2026-12-05T23:02:46.795+00:00",
+    "transfer_pair_id": "b68e3264-c8de-4bad-b047-77d67967b747",
+    "type": "OUT_GIVE"
+  },
+  {
+    "department_id": 11,
+    "expiry_date": null,
+    "id": 7452,
+    "item_id": 270,
+    "quantity": 10,
+    "remarks": "三次からもらった",
+    "timestamp": "2026-12-05T23:02:46.795+00:00",
+    "transfer_pair_id": "b68e3264-c8de-4bad-b047-77d67967b747",
+    "type": "IN_GET"
+  },
+  {
+    "department_id": 8,
+    "expiry_date": null,
+    "id": 7453,
+    "item_id": 270,
+    "quantity": 1,
+    "remarks": "使った（廃棄した）",
+    "timestamp": "2026-12-06T01:49:33.543+00:00",
+    "transfer_pair_id": null,
+    "type": "OUT_USE"
+  },
+  {
+    "department_id": 8,
+    "expiry_date": "2028-12-31",
+    "id": 7454,
+    "item_id": 405,
+    "quantity": 1,
+    "remarks": "使った（廃棄した）",
+    "timestamp": "2026-12-06T01:49:45.586+00:00",
+    "transfer_pair_id": null,
+    "type": "OUT_USE"
   }
 ]
