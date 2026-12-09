@@ -1,11 +1,11 @@
 {
-  "generated_at": "2026-12-08T07:19:28.729Z",
+  "generated_at": "2026-12-09T06:14:05.364Z",
   "counts": {
     "categories": 12,
     "items": 123,
     "item_categories": 129,
-    "stocks": 1084,
-    "transactions": 6980,
+    "stocks": 1085,
+    "transactions": 6997,
     "system_settings": 29
   },
   "failures": [],
