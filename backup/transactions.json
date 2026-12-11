@@ -76976,5 +76976,16 @@
     "timestamp": "2026-12-10T09:41:57.774+00:00",
     "transfer_pair_id": null,
     "type": "OUT_USE"
+  },
+  {
+    "department_id": 2,
+    "expiry_date": null,
+    "id": 7533,
+    "item_id": 388,
+    "quantity": 1,
+    "remarks": "使った（廃棄した）",
+    "timestamp": "2026-12-11T09:37:50.817+00:00",
+    "transfer_pair_id": null,
+    "type": "OUT_USE"
   }
 ]
