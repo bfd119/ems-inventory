@@ -116,7 +116,7 @@
     "expiry_date": null,
     "id": 50,
     "item_id": 329,
-    "quantity": 77
+    "quantity": 76
   },
   {
     "department_id": 8,
@@ -312,7 +312,7 @@
     "expiry_date": null,
     "id": 128,
     "item_id": 366,
-    "quantity": 147
+    "quantity": 142
   },
   {
     "department_id": 8,
@@ -494,7 +494,7 @@
     "expiry_date": null,
     "id": 202,
     "item_id": 329,
-    "quantity": 9
+    "quantity": 8
   },
   {
     "department_id": 2,
@@ -578,7 +578,7 @@
     "expiry_date": null,
     "id": 221,
     "item_id": 355,
-    "quantity": 3294
+    "quantity": 3194
   },
   {
     "department_id": 2,
@@ -592,7 +592,7 @@
     "expiry_date": null,
     "id": 223,
     "item_id": 388,
-    "quantity": 179
+    "quantity": 173
   },
   {
     "department_id": 2,
@@ -753,7 +753,7 @@
     "expiry_date": null,
     "id": 252,
     "item_id": 274,
-    "quantity": 144
+    "quantity": 136
   },
   {
     "department_id": 2,
@@ -865,7 +865,7 @@
     "expiry_date": "2029-11-30",
     "id": 271,
     "item_id": 279,
-    "quantity": 7
+    "quantity": 6
   },
   {
     "department_id": 2,
@@ -886,7 +886,7 @@
     "expiry_date": "2027-03-31",
     "id": 275,
     "item_id": 283,
-    "quantity": 10
+    "quantity": 9
   },
   {
     "department_id": 2,
@@ -956,7 +956,7 @@
     "expiry_date": null,
     "id": 302,
     "item_id": 307,
-    "quantity": 97
+    "quantity": 96
   },
   {
     "department_id": 2,
@@ -984,7 +984,7 @@
     "expiry_date": null,
     "id": 308,
     "item_id": 321,
-    "quantity": 112
+    "quantity": 111
   },
   {
     "department_id": 2,
@@ -1061,7 +1061,7 @@
     "expiry_date": null,
     "id": 329,
     "item_id": 330,
-    "quantity": 2
+    "quantity": 1
   },
   {
     "department_id": 5,
@@ -1607,7 +1607,7 @@
     "expiry_date": null,
     "id": 444,
     "item_id": 334,
-    "quantity": 181
+    "quantity": 180
   },
   {
     "department_id": 4,
@@ -1663,14 +1663,14 @@
     "expiry_date": null,
     "id": 457,
     "item_id": 270,
-    "quantity": 4
+    "quantity": 3
   },
   {
     "department_id": 4,
     "expiry_date": null,
     "id": 458,
     "item_id": 274,
-    "quantity": 33
+    "quantity": 38
   },
   {
     "department_id": 4,
@@ -1712,7 +1712,7 @@
     "expiry_date": null,
     "id": 464,
     "item_id": 407,
-    "quantity": 5
+    "quantity": 4
   },
   {
     "department_id": 2,
@@ -1774,13 +1774,6 @@
     "department_id": 4,
     "expiry_date": "2029-09-17",
     "id": 476,
-    "item_id": 279,
-    "quantity": 1
-  },
-  {
-    "department_id": 4,
-    "expiry_date": "2029-09-02",
-    "id": 477,
     "item_id": 279,
     "quantity": 1
   },
@@ -1895,13 +1888,6 @@
     "id": 505,
     "item_id": 306,
     "quantity": 3
-  },
-  {
-    "department_id": 4,
-    "expiry_date": null,
-    "id": 506,
-    "item_id": 307,
-    "quantity": 1
   },
   {
     "department_id": 4,
@@ -2139,14 +2125,14 @@
     "expiry_date": null,
     "id": 540,
     "item_id": 330,
-    "quantity": 9
+    "quantity": 8
   },
   {
     "department_id": 4,
     "expiry_date": null,
     "id": 541,
     "item_id": 334,
-    "quantity": 9
+    "quantity": 8
   },
   {
     "department_id": 4,
@@ -3882,7 +3868,7 @@
     "expiry_date": null,
     "id": 1422,
     "item_id": 366,
-    "quantity": 11
+    "quantity": 15
   },
   {
     "department_id": 10,
@@ -4092,7 +4078,7 @@
     "expiry_date": null,
     "id": 1456,
     "item_id": 361,
-    "quantity": 7
+    "quantity": 9
   },
   {
     "department_id": 10,
@@ -5317,7 +5303,7 @@
     "expiry_date": null,
     "id": 1841,
     "item_id": 354,
-    "quantity": 7
+    "quantity": 6
   },
   {
     "department_id": 9,
@@ -5436,7 +5422,7 @@
     "expiry_date": "2028-12-31",
     "id": 1876,
     "item_id": 405,
-    "quantity": 39
+    "quantity": 38
   },
   {
     "department_id": 8,
@@ -5450,7 +5436,7 @@
     "expiry_date": "2028-12-31",
     "id": 1879,
     "item_id": 405,
-    "quantity": 5
+    "quantity": 6
   },
   {
     "department_id": 4,
@@ -6136,7 +6122,7 @@
     "expiry_date": null,
     "id": 2118,
     "item_id": 388,
-    "quantity": 2
+    "quantity": 8
   },
   {
     "department_id": 4,
@@ -6745,7 +6731,7 @@
     "expiry_date": "2027-06-30",
     "id": 2253,
     "item_id": 268,
-    "quantity": 6
+    "quantity": 3
   },
   {
     "department_id": 2,
@@ -6815,7 +6801,7 @@
     "expiry_date": "2027-09-20",
     "id": 2263,
     "item_id": 387,
-    "quantity": 6
+    "quantity": 5
   },
   {
     "department_id": 2,
@@ -6864,7 +6850,7 @@
     "expiry_date": null,
     "id": 2270,
     "item_id": 319,
-    "quantity": 49
+    "quantity": 48
   },
   {
     "department_id": 2,
@@ -7354,7 +7340,7 @@
     "expiry_date": null,
     "id": 2361,
     "item_id": 283,
-    "quantity": 2
+    "quantity": 1
   },
   {
     "department_id": 7,
@@ -7529,7 +7515,7 @@
     "expiry_date": null,
     "id": 2396,
     "item_id": 284,
-    "quantity": 12
+    "quantity": 11
   },
   {
     "department_id": 3,
@@ -7634,6 +7620,34 @@
     "expiry_date": null,
     "id": 2416,
     "item_id": 361,
-    "quantity": 36
+    "quantity": 33
+  },
+  {
+    "department_id": 4,
+    "expiry_date": "2027-03-31",
+    "id": 2417,
+    "item_id": 283,
+    "quantity": 1
+  },
+  {
+    "department_id": 4,
+    "expiry_date": "2029-11-30",
+    "id": 2418,
+    "item_id": 279,
+    "quantity": 1
+  },
+  {
+    "department_id": 4,
+    "expiry_date": null,
+    "id": 2419,
+    "item_id": 284,
+    "quantity": 1
+  },
+  {
+    "department_id": 4,
+    "expiry_date": null,
+    "id": 2420,
+    "item_id": 307,
+    "quantity": 1
   }
 ]
