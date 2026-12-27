@@ -193,7 +193,7 @@
     "expiry_date": null,
     "id": 67,
     "item_id": 388,
-    "quantity": 40
+    "quantity": 39
   },
   {
     "department_id": 8,
@@ -487,14 +487,14 @@
     "expiry_date": null,
     "id": 202,
     "item_id": 329,
-    "quantity": 7
+    "quantity": 5
   },
   {
     "department_id": 2,
     "expiry_date": null,
     "id": 203,
     "item_id": 328,
-    "quantity": 266
+    "quantity": 265
   },
   {
     "department_id": 2,
@@ -515,14 +515,14 @@
     "expiry_date": null,
     "id": 207,
     "item_id": 333,
-    "quantity": 403
+    "quantity": 402
   },
   {
     "department_id": 2,
     "expiry_date": null,
     "id": 208,
     "item_id": 332,
-    "quantity": 171
+    "quantity": 170
   },
   {
     "department_id": 2,
@@ -585,7 +585,7 @@
     "expiry_date": null,
     "id": 223,
     "item_id": 388,
-    "quantity": 164
+    "quantity": 163
   },
   {
     "department_id": 2,
@@ -725,7 +725,7 @@
     "expiry_date": null,
     "id": 249,
     "item_id": 270,
-    "quantity": 43
+    "quantity": 42
   },
   {
     "department_id": 7,
@@ -746,14 +746,14 @@
     "expiry_date": null,
     "id": 252,
     "item_id": 274,
-    "quantity": 132
+    "quantity": 131
   },
   {
     "department_id": 2,
     "expiry_date": null,
     "id": 253,
     "item_id": 407,
-    "quantity": 29
+    "quantity": 28
   },
   {
     "department_id": 7,
@@ -5373,7 +5373,7 @@
     "expiry_date": "2028-12-31",
     "id": 1876,
     "item_id": 405,
-    "quantity": 34
+    "quantity": 33
   },
   {
     "department_id": 8,
@@ -6689,7 +6689,7 @@
     "expiry_date": "2027-07-31",
     "id": 2254,
     "item_id": 268,
-    "quantity": 48
+    "quantity": 47
   },
   {
     "department_id": 2,
@@ -7172,7 +7172,7 @@
     "expiry_date": null,
     "id": 2333,
     "item_id": 407,
-    "quantity": 14
+    "quantity": 13
   },
   {
     "department_id": 8,
@@ -7221,7 +7221,7 @@
     "expiry_date": "2028-06-30",
     "id": 2350,
     "item_id": 267,
-    "quantity": 29
+    "quantity": 27
   },
   {
     "department_id": 8,
