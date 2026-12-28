@@ -1,12 +1,12 @@
 {
-  "generated_at": "2026-12-27T01:03:51.208Z",
+  "generated_at": "2026-12-28T01:45:00.954Z",
   "counts": {
     "categories": 12,
     "items": 123,
     "item_categories": 129,
     "stocks": 1096,
-    "transactions": 7262,
-    "system_settings": 29
+    "transactions": 7278,
+    "system_settings": 30
   },
   "failures": [],
   "note": "scripts/backup.mjs により自動生成。手動で編集しないこと。"

@@ -536,7 +536,7 @@
     "expiry_date": null,
     "id": 213,
     "item_id": 349,
-    "quantity": 157
+    "quantity": 156
   },
   {
     "department_id": 7,
@@ -564,7 +564,7 @@
     "expiry_date": "2028-12-31",
     "id": 219,
     "item_id": 405,
-    "quantity": 4
+    "quantity": 5
   },
   {
     "department_id": 2,
@@ -578,14 +578,14 @@
     "expiry_date": null,
     "id": 222,
     "item_id": 354,
-    "quantity": 75
+    "quantity": 69
   },
   {
     "department_id": 2,
     "expiry_date": null,
     "id": 223,
     "item_id": 388,
-    "quantity": 163
+    "quantity": 162
   },
   {
     "department_id": 2,
@@ -1257,7 +1257,7 @@
     "expiry_date": null,
     "id": 373,
     "item_id": 366,
-    "quantity": 645
+    "quantity": 641
   },
   {
     "department_id": 11,
@@ -1789,7 +1789,7 @@
     "expiry_date": null,
     "id": 481,
     "item_id": 368,
-    "quantity": 25
+    "quantity": 23
   },
   {
     "department_id": 2,
@@ -4316,7 +4316,7 @@
     "expiry_date": null,
     "id": 1519,
     "item_id": 354,
-    "quantity": 3
+    "quantity": 7
   },
   {
     "department_id": 5,
@@ -4358,7 +4358,7 @@
     "expiry_date": null,
     "id": 1528,
     "item_id": 366,
-    "quantity": 3
+    "quantity": 5
   },
   {
     "department_id": 5,
@@ -5373,7 +5373,7 @@
     "expiry_date": "2028-12-31",
     "id": 1876,
     "item_id": 405,
-    "quantity": 33
+    "quantity": 32
   },
   {
     "department_id": 8,
@@ -5458,13 +5458,6 @@
     "id": 1918,
     "item_id": 335,
     "quantity": 3
-  },
-  {
-    "department_id": 5,
-    "expiry_date": null,
-    "id": 1919,
-    "item_id": 368,
-    "quantity": 2
   },
   {
     "department_id": 5,
@@ -6724,7 +6717,7 @@
     "expiry_date": null,
     "id": 2259,
     "item_id": 348,
-    "quantity": 125
+    "quantity": 124
   },
   {
     "department_id": 2,
@@ -7670,5 +7663,12 @@
     "id": 2431,
     "item_id": 282,
     "quantity": 1
+  },
+  {
+    "department_id": 5,
+    "expiry_date": null,
+    "id": 2432,
+    "item_id": 368,
+    "quantity": 2
   }
 ]

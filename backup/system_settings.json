@@ -573,6 +573,14 @@
     }
   },
   {
+    "key": "medicine_report_9_2026-12",
+    "updated_at": "2026-12-27T05:31:20.03381+00:00",
+    "value": {
+      "overrides": {},
+      "updated_at": "2026-12-27T05:33:00.376Z"
+    }
+  },
+  {
     "key": "medicine_report_dept_2",
     "updated_at": "2026-12-01T00:55:40.833935+00:00",
     "value": {
@@ -604,7 +612,8 @@
     "key": "medicine_report_dept_9",
     "updated_at": "2026-12-01T00:11:54.434937+00:00",
     "value": {
-      "updated_at": "2026-12-01T00:11:58.708Z"
+      "station": "庄原消防署西城出張所",
+      "updated_at": "2026-12-27T05:33:28.437Z"
     }
   },
   {
